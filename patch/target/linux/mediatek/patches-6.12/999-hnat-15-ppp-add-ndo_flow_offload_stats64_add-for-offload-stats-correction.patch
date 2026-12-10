@@ -21,7 +21,7 @@ traffic.
 
 --- a/drivers/net/ppp/ppp_generic.c
 +++ b/drivers/net/ppp/ppp_generic.c
-@@ -1549,6 +1549,25 @@ ppp_get_stats64(struct net_device *dev,
+@@ -1550,6 +1550,25 @@ ppp_get_stats64(struct net_device *dev,
  	dev_fetch_sw_netstats(stats64, dev->tstats);
  }
  
@@ -47,7 +47,7 @@ traffic.
  static int ppp_dev_init(struct net_device *dev)
  {
  	struct ppp *ppp;
-@@ -1649,6 +1668,7 @@ static const struct net_device_ops ppp_n
+@@ -1650,6 +1669,7 @@ static const struct net_device_ops ppp_n
  #if IS_ENABLED(CONFIG_NF_FLOW_TABLE)
  	.ndo_flow_offload_check = ppp_flow_offload_check,
  #endif

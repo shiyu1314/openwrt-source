@@ -79,7 +79,7 @@ Signed-off-by: Jakub Kicinski <kuba@kernel.org>
  			return;
 --- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
 +++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-@@ -2388,7 +2388,7 @@ static void axienet_pcs_get_state(struct
+@@ -2438,7 +2438,7 @@ static void axienet_pcs_get_state(struct
  {
  	struct mdio_device *pcs_phy = pcs_to_axienet_local(pcs)->pcs_phy;
  

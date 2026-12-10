@@ -11,7 +11,7 @@ v1: Add SKB headroom copy support for tunnel packets
 ---
 --- a/include/linux/netdevice.h
 +++ b/include/linux/netdevice.h
-@@ -5379,4 +5379,5 @@ extern struct net_device *blackhole_netd
+@@ -5384,4 +5384,5 @@ extern struct net_device *blackhole_netd
  		atomic_long_add((VAL), &(DEV)->stats.__##FIELD)
  #define DEV_STATS_READ(DEV, FIELD) atomic_long_read(&(DEV)->stats.__##FIELD)
  
@@ -29,7 +29,7 @@ v1: Add SKB headroom copy support for tunnel packets
  static inline void dev_base_seq_inc(struct net *net)
  {
  	unsigned int val = net->dev_base_seq + 1;
-@@ -3807,6 +3810,9 @@ static struct sk_buff *validate_xmit_skb
+@@ -3827,6 +3830,9 @@ static struct sk_buff *validate_xmit_skb
  		if (IS_ERR(segs)) {
  			goto out_kfree_skb;
  		} else if (segs) {

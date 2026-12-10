@@ -1264,7 +1264,7 @@ Subject: [PATCH] add mt7987 hwpath support
  mtk_wed_start(struct mtk_wed_device *dev, u32 irq_mask)
  {
  	int i;
-@@ -2425,7 +2757,7 @@ mtk_wed_start(struct mtk_wed_device *dev
+@@ -2438,7 +2770,7 @@ mtk_wed_start(struct mtk_wed_device *dev
  
  		val |= BIT(0) | (BIT(1) * !!dev->hw->index);
  		regmap_write(dev->hw->mirror, dev->hw->index * 4, val);
@@ -1273,7 +1273,7 @@ Subject: [PATCH] add mt7987 hwpath support
  		/* driver set mid ready and only once */
  		wed_w32(dev, MTK_WED_EXT_INT_MASK1,
  			MTK_WED_EXT_INT_STATUS_WPDMA_MID_RDY);
-@@ -2435,7 +2767,7 @@ mtk_wed_start(struct mtk_wed_device *dev
+@@ -2448,7 +2780,7 @@ mtk_wed_start(struct mtk_wed_device *dev
  		wed_r32(dev, MTK_WED_EXT_INT_MASK1);
  		wed_r32(dev, MTK_WED_EXT_INT_MASK2);
  
@@ -1282,7 +1282,7 @@ Subject: [PATCH] add mt7987 hwpath support
  			wed_w32(dev, MTK_WED_EXT_INT_MASK3,
  				MTK_WED_EXT_INT_STATUS_WPDMA_MID_RDY);
  			wed_r32(dev, MTK_WED_EXT_INT_MASK3);
-@@ -2483,8 +2815,6 @@ mtk_wed_attach(struct mtk_wed_device *de
+@@ -2496,8 +2828,6 @@ mtk_wed_attach(struct mtk_wed_device *de
  	device = dev->wlan.bus_type == MTK_WED_BUS_PCIE
  		? &dev->wlan.pci_dev->dev
  		: &dev->wlan.platform_dev->dev;
@@ -1291,7 +1291,7 @@ Subject: [PATCH] add mt7987 hwpath support
  
  	dev->hw = hw;
  	dev->dev = hw->dev;
-@@ -2501,6 +2831,11 @@ mtk_wed_attach(struct mtk_wed_device *de
+@@ -2514,6 +2844,11 @@ mtk_wed_attach(struct mtk_wed_device *de
  	    of_dma_is_coherent(hw->eth->dev->of_node))
  		mtk_eth_set_dma_device(hw->eth, hw->dev);
  
@@ -1303,7 +1303,7 @@ Subject: [PATCH] add mt7987 hwpath support
  	ret = mtk_wed_tx_buffer_alloc(dev);
  	if (ret)
  		goto out;
-@@ -2509,7 +2844,7 @@ mtk_wed_attach(struct mtk_wed_device *de
+@@ -2522,7 +2857,7 @@ mtk_wed_attach(struct mtk_wed_device *de
  	if (ret)
  		goto out;
  
@@ -1312,7 +1312,7 @@ Subject: [PATCH] add mt7987 hwpath support
  		ret = mtk_wed_rro_alloc(dev);
  		if (ret)
  			goto out;
-@@ -2644,6 +2979,8 @@ mtk_wed_rx_ring_setup(struct mtk_wed_dev
+@@ -2657,6 +2992,8 @@ mtk_wed_rx_ring_setup(struct mtk_wed_dev
  	ring->wpdma = regs;
  	ring->flags |= MTK_WED_RING_CONFIGURED;
  
@@ -1321,7 +1321,7 @@ Subject: [PATCH] add mt7987 hwpath support
  	/* WPDMA ->  WED */
  	wpdma_rx_w32(dev, idx, MTK_WED_RING_OFS_BASE, ring->desc_phys);
  	wpdma_rx_w32(dev, idx, MTK_WED_RING_OFS_COUNT, MTK_WED_RX_RING_SIZE);
-@@ -2837,6 +3174,20 @@ mtk_wed_setup_tc(struct mtk_wed_device *
+@@ -2850,6 +3187,20 @@ mtk_wed_setup_tc(struct mtk_wed_device *
  	}
  }
  
@@ -1342,7 +1342,7 @@ Subject: [PATCH] add mt7987 hwpath support
  void mtk_wed_add_hw(struct device_node *np, struct mtk_eth *eth,
  		    void __iomem *wdma, phys_addr_t wdma_phy,
  		    int index)
-@@ -2856,11 +3207,13 @@ void mtk_wed_add_hw(struct device_node *
+@@ -2869,11 +3220,13 @@ void mtk_wed_add_hw(struct device_node *
  		.irq_set_mask = mtk_wed_irq_set_mask,
  		.detach = mtk_wed_detach,
  		.ppe_check = mtk_wed_ppe_check,
@@ -1356,7 +1356,7 @@ Subject: [PATCH] add mt7987 hwpath support
  	};
  	struct device_node *eth_np = eth->dev->of_node;
  	struct platform_device *pdev;
-@@ -2902,14 +3255,17 @@ void mtk_wed_add_hw(struct device_node *
+@@ -2915,14 +3268,17 @@ void mtk_wed_add_hw(struct device_node *
  	hw->wdma = wdma;
  	hw->index = index;
  	hw->irq = irq;
@@ -1377,7 +1377,7 @@ Subject: [PATCH] add mt7987 hwpath support
  		break;
  	default:
  	case 1:
-@@ -2917,6 +3273,7 @@ void mtk_wed_add_hw(struct device_node *
+@@ -2930,6 +3286,7 @@ void mtk_wed_add_hw(struct device_node *
  				"mediatek,pcie-mirror");
  		hw->hifsys = syscon_regmap_lookup_by_phandle(eth_np,
  				"mediatek,hifsys");

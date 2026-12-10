@@ -226,7 +226,7 @@ Signed-off-by: Jakub Kicinski <kuba@kernel.org>
  	struct sparx5_port *port = sparx5_pcs_to_port(pcs);
 --- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
 +++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-@@ -2383,6 +2383,7 @@ static struct axienet_local *pcs_to_axie
+@@ -2433,6 +2433,7 @@ static struct axienet_local *pcs_to_axie
  }
  
  static void axienet_pcs_get_state(struct phylink_pcs *pcs,

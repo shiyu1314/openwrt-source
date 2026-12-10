@@ -57,7 +57,7 @@ Subject: [PATCH] extended wed debugfs
  	else
  		mtk_wed_poll_busy(dev, MTK_WED_CTRL,
  				  MTK_WED_CTRL_WDMA_INT_AGENT_BUSY);
-@@ -2518,7 +2521,7 @@ mtk_wed_attach(struct mtk_wed_device *de
+@@ -2531,7 +2534,7 @@ mtk_wed_attach(struct mtk_wed_device *de
  		regmap_update_bits(hw->hifsys, HIFSYS_DMA_AG_MAP,
  				   BIT(hw->index), 0);
  	else

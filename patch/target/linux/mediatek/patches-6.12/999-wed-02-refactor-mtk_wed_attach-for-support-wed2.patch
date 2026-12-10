@@ -21,7 +21,7 @@ pcie2 => wed2
  
  	/* init qmem */
  	wed_set(dev, MTK_WED_AMSDU_PSE, MTK_WED_AMSDU_PSE_RESET);
-@@ -2429,9 +2429,7 @@ mtk_wed_attach(struct mtk_wed_device *de
+@@ -2450,9 +2450,7 @@ mtk_wed_attach(struct mtk_wed_device *de
  	RCU_LOCKDEP_WARN(!rcu_read_lock_held(),
  			 "mtk_wed_attach without holding the RCU read lock");
  

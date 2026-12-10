@@ -264,7 +264,7 @@ Signed-off-by: Bo-Cun Chen <bc-bocun.chen@mediatek.com>
  	nf_ct_tstamp_ext_add(ct, GFP_ATOMIC);
  	nf_ct_labels_ext_add(ct);
  
-@@ -2749,6 +2751,7 @@ int nf_conntrack_init_net(struct net *ne
+@@ -2754,6 +2756,7 @@ int nf_conntrack_init_net(struct net *ne
  		goto err_expect;
  
  	nf_conntrack_acct_pernet_init(net);
@@ -431,7 +431,7 @@ Signed-off-by: Bo-Cun Chen <bc-bocun.chen@mediatek.com>
  		flow_offload_fixup_ct(flow->ct);
 --- a/net/netfilter/nf_flow_table_ip.c
 +++ b/net/netfilter/nf_flow_table_ip.c
-@@ -373,6 +373,7 @@ static int nf_flow_offload_forward(struc
+@@ -393,6 +393,7 @@ static int nf_flow_offload_forward(struc
  	struct flow_offload *flow;
  	unsigned int thoff, mtu;
  	struct iphdr *iph;
@@ -439,7 +439,7 @@ Signed-off-by: Bo-Cun Chen <bc-bocun.chen@mediatek.com>
  
  	dir = tuplehash->tuple.dir;
  	flow = container_of(tuplehash, struct flow_offload, tuplehash[dir]);
-@@ -394,6 +395,10 @@ static int nf_flow_offload_forward(struc
+@@ -414,6 +415,10 @@ static int nf_flow_offload_forward(struc
  	if (skb_try_make_writable(skb, thoff + ctx->hdrsize))
  		return -1;
  
@@ -450,7 +450,7 @@ Signed-off-by: Bo-Cun Chen <bc-bocun.chen@mediatek.com>
  	flow_offload_refresh(flow_table, flow, false);
  
  	nf_flow_encap_pop(skb, tuplehash);
-@@ -653,6 +658,7 @@ static int nf_flow_offload_ipv6_forward(
+@@ -677,6 +682,7 @@ static int nf_flow_offload_ipv6_forward(
  	struct flow_offload *flow;
  	unsigned int thoff, mtu;
  	struct ipv6hdr *ip6h;
@@ -458,7 +458,7 @@ Signed-off-by: Bo-Cun Chen <bc-bocun.chen@mediatek.com>
  
  	dir = tuplehash->tuple.dir;
  	flow = container_of(tuplehash, struct flow_offload, tuplehash[dir]);
-@@ -674,6 +680,10 @@ static int nf_flow_offload_ipv6_forward(
+@@ -698,6 +704,10 @@ static int nf_flow_offload_ipv6_forward(
  	if (skb_try_make_writable(skb, thoff + ctx->hdrsize))
  		return -1;
  

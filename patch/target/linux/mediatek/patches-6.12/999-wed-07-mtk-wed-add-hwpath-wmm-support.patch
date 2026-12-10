@@ -1,18 +1,7 @@
----
-[v3] net: ethernet: mtk_wed: add hardware path WMM support
-
-Add WMM (WiFi Multimedia) QoS support to WED hardware offload path
-for proper traffic prioritization.
----
-v3: Refined WMM queue management.
-v2: Enhanced QoS mapping.
-v1: Initial WMM hardware path support.
----
-
-From 1eecf150f97d1f0c985302bc715ebec8121c1208 Mon Sep 17 00:00:00 2001
+From aac04ac461905ab9961f26f2fafe1274c6c9fe15 Mon Sep 17 00:00:00 2001
 From: Rex Lu <rex.lu@mediatek.com>
 Date: Mon, 23 Dec 2024 16:27:20 +0800
-Subject: [PATCH 07/15] mtk wed add hwpath wmm support
+Subject: [PATCH 07/22] mtk wed add hwpath wmm support
 
 Signed-off-by: Rex Lu <rex.lu@mediatek.com>
 ---
