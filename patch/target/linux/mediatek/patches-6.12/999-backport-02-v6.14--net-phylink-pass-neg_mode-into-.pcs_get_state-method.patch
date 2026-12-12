@@ -124,7 +124,7 @@ Signed-off-by: Jakub Kicinski <kuba@kernel.org>
  
 --- a/drivers/net/dsa/qca/qca8k-8xxx.c
 +++ b/drivers/net/dsa/qca/qca8k-8xxx.c
-@@ -1491,7 +1491,7 @@ static struct qca8k_pcs *pcs_to_qca8k_pc
+@@ -1495,7 +1495,7 @@ static struct qca8k_pcs *pcs_to_qca8k_pc
  	return container_of(pcs, struct qca8k_pcs, pcs);
  }
  

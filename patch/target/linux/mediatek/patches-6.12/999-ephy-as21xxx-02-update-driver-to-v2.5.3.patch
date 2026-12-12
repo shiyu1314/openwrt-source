@@ -18656,7 +18656,7 @@ Signed-off-by: Bo-Cun Chen <bc-bocun.chen@mediatek.com>
 +}
 +
 +static ssize_t aeon_sds_restart_read_proc(struct file *file, char __user *buffer,
-+				   size_t count, loff_t *pos)
++					   size_t count, loff_t *pos)
 +{
 +	printk_sds_restart_usage();
 +
