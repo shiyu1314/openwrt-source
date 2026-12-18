@@ -35,7 +35,7 @@ Subject: [PATCH]
  MODULE_AUTHOR("Ville Nuorvala");
  MODULE_DESCRIPTION("IPv6 tunneling device");
  MODULE_LICENSE("GPL");
-@@ -1934,6 +1939,22 @@ int ip6_tnl_get_iflink(const struct net_
+@@ -1938,6 +1943,22 @@ int ip6_tnl_get_iflink(const struct net_
  }
  EXPORT_SYMBOL(ip6_tnl_get_iflink);
  
@@ -58,7 +58,7 @@ Subject: [PATCH]
  int ip6_tnl_encap_add_ops(const struct ip6_tnl_encap_ops *ops,
  			  unsigned int num)
  {
-@@ -1995,6 +2016,9 @@ static const struct net_device_ops ip6_t
+@@ -1999,6 +2020,9 @@ static const struct net_device_ops ip6_t
  	.ndo_change_mtu = ip6_tnl_change_mtu,
  	.ndo_get_stats64 = dev_get_tstats64,
  	.ndo_get_iflink = ip6_tnl_get_iflink,

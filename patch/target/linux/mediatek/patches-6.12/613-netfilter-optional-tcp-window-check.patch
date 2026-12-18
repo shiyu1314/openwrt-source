@@ -51,7 +51,7 @@ Subject: [PATCH] netfilter: optional tcp window check
  static bool enable_hooks __read_mostly;
  MODULE_PARM_DESC(enable_hooks, "Always enable conntrack hooks");
  module_param(enable_hooks, bool, 0000);
-@@ -664,6 +667,7 @@ enum nf_ct_sysctl_index {
+@@ -667,6 +670,7 @@ enum nf_ct_sysctl_index {
  	NF_SYSCTL_CT_PROTO_TIMEOUT_GRE_STREAM,
  #endif
  
@@ -59,7 +59,7 @@ Subject: [PATCH] netfilter: optional tcp window check
  	NF_SYSCTL_CT_LAST_SYSCTL,
  };
  
-@@ -998,6 +1002,13 @@ static struct ctl_table nf_ct_sysctl_tab
+@@ -1001,6 +1005,13 @@ static struct ctl_table nf_ct_sysctl_tab
  		.proc_handler   = proc_dointvec_jiffies,
  	},
  #endif

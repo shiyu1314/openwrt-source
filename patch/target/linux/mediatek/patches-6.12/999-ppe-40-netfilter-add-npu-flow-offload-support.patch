@@ -12,7 +12,7 @@ v2: Add tunnel over IPSec hardware offload
 
 --- a/net/netfilter/nf_flow_table_offload.c
 +++ b/net/netfilter/nf_flow_table_offload.c
-@@ -711,6 +711,15 @@ nf_flow_rule_route_common(struct net *ne
+@@ -713,6 +713,15 @@ nf_flow_rule_route_common(struct net *ne
  		return -1;
  
  	tuple = &flow->tuplehash[dir].tuple;
